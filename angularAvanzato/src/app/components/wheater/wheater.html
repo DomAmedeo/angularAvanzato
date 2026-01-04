@@ -1,0 +1,44 @@
+<label for="">WHEATHER</label>
+
+<button type="button" class="btn btn-primary" (click)="city.set('Padova')">Padova</button>
+<button type="button" class="btn btn-primary" (click)="city.set('Vacri')">Vacri</button>
+<button type="button" class="btn btn-primary" (click)="city.set('Modena')">Modena</button>
+
+<button type="button" class="btn btn-primary" (click)="setValue(100)">Set</button>
+<button type="button" class="btn btn-primary" (click)="updateValue(100)">Update</button>
+<!-- <app-visualizza-wheater [city]="city()"/> -->
+<app-visualizza-wheater [location]="city()"/>
+
+
+
+
+@if(city()){<p>valore restituito dal signal: {{city()}}</p>}
+
+@if(n()){<p>N : {{n()}}</p>}
+
+<div class="container">
+    counter: {{counter.counter()}}
+    <div class="container">
+        <button type="button" class="btn btn-primary" (click)="counter.increment()">Increment</button>
+    </div>
+</div>
+
+<div class="container">
+    <p>DounbleN: {{doubleN()}}</p>
+</div>
+
+
+<div class="container">
+    <p>User info name: {{user().fullname}}</p>
+    <p>User info city: {{user().info.city}}</p>
+    <div class="container">
+        <button type="button" class="btn btn-primary" (click)="changeUserInfo()">Change user city</button>
+    </div>
+    <p>non avviene il cambiamento: {{cityUC()}}</p>
+</div>
+
+<div class="container">
+    <p>Liked signals</p>
+    <p>n2: {{n2()}}</p>
+    <p>n3: {{n3()}}</p>
+</div>

@@ -1,0 +1,28 @@
+<p>counter works!</p>
+
+<section>
+    <h2>{{title()}}</h2>
+    <div>
+        <!-- placeholder ch viene sostituito dal contenuto che andiamo a passare al componente -->
+        <ng-content></ng-content>
+    </div>
+    <section class="counter-section">
+        <header>
+            <ng-content select="[header]"></ng-content>
+        </header>
+        <footer>
+            <ng-content select="[footer]"></ng-content>
+        </footer>
+    </section>
+    Counter: {{counter()}}
+
+    <div>
+        <button (click)="increaseCounter()">increase counter</button>
+    </div> 
+    <div>
+        <button (click)="increaseNum()">increase num</button>
+    </div>
+    <div>
+        <button (click)="sendMessage()">send message</button>
+    </div>
+</section>

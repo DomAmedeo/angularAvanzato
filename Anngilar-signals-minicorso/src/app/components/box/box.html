@@ -1,0 +1,34 @@
+<div [class.box]="box">
+    content
+</div>
+<div [class.box]="boxSignal()">
+    content
+</div>
+<button (click)="toggleBoxSignal()">toggle box signal</button>
+
+<div [class]="boxSignal() ? 'box' : ''">
+    content
+</div>
+
+<div [style.backgroundColor]="bg()">Content</div>
+<button (click)="toggleBg()">toggle bg</button>
+<div [style]="'backgroundColor: '+bg()+ ';'">Content</div>
+
+<div class="box" [style.width.px]="width()">
+    Content
+</div>
+<button (click)="increaseWidth()">increase whidth</button>
+
+
+<h2>NgClass</h2>
+<button [ngClass]="{
+    'btn': true,
+    'btn-primary': isPrimary(),
+    'btn-danger': isDanger()}">Click</button>
+
+<h2>NgStyle</h2>
+<div [ngStyle]="{
+    'border': '4px solid',
+    'background-color': bg(),
+    'font-size.px': fontSize
+}">Content</div>

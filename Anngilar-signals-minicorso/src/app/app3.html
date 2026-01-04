@@ -1,0 +1,29 @@
+<div>
+    NUmber: {{number()}}
+</div>
+
+<div>
+    message Recived: {{messageRecived()}}
+</div>
+
+<counter [title]="'Counter 1'" [start]="startCounter()"/>
+<button (click)="increaseStartCounter()">increase start counter</button>
+<counter [title]="'Counter 2'" [(num)]="number" (messageSent)="onMessageRecived($event)"/>
+
+<counter [title]="'Counter 3'">
+    <div>counter content</div>
+</counter>
+<counter [title]="'Counter 4'">
+    <div>counter content</div>
+    <ul>
+        <li>voce 1</li>
+        <li>voce 2</li>
+        <li>voce 3</li>
+        <li>voce 4</li>
+    </ul>
+</counter>
+<counter [title]="'Counter 5'">
+    <div>counter content</div>
+    <div header>counter header</div>
+    <div footer>counter footer</div>
+</counter>

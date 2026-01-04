@@ -1,0 +1,84 @@
+
+<div> {{title()}}</div>
+<div> {{ x }}</div>
+@if(x === 10){
+  <p>x è 10</p>
+}@else if(x === 20){
+  <p>x è 20</p>
+}@else{
+  <p>x non è ne 10 ne 20</p>
+}
+
+@switch(x){
+  @case(10){
+    <p>x è 10</p>
+  }@case(20){
+    <p>x è 20</p>
+  }@default{
+    <p>x non è ne 10 ne 20</p>
+  }
+}
+
+@let value = 100;
+<div class="students">
+  @for(student of students(); track student.id; let idx = $index, e = $even){
+    <div class="student">
+      <div>{{student.fn}} {{student.ln}}</div>
+      <div>Current: {{idx +1 }} / {{$count}}</div>
+      <div>
+        First = {{$first}}
+        Last = {{$last}}
+        Even = {{$even}}
+        Odd = {{$odd}}
+      </div>
+      <div>VALUE : {{value}}</div>
+    </div>
+}
+</div>
+
+<div>
+  <button (click)="addStudent()">Add student</button>
+  <button (click)="UpdateStudentInfo(3)">Update student#2</button>
+  <button (click)="orderStudentByRandom()">Order Students By Random</button>
+</div>
+
+<section>
+  <h1>Signals</h1>
+  <div [title]="'Counter:' + counter()">
+    Counter: {{counter()}}
+  </div> 
+  <div [title]="'Counter:' + doubleCounter()">
+    Double Counter: {{doubleCounter()}}
+  </div>
+  <div>
+    <button (click)="increaseCounter()">Increase Counter</button>
+    <button (click)="decreaseCounter()">Decrease Counter</button>
+    <button (click)="setCounter(10)">Set Counter to 10</button>
+  </div>
+  <div> 
+    @if(counter()>10){
+      <p>counter maggiore di 10</p>
+    }
+  </div>
+</section>
+
+<div>
+  <p>two-way-binding</p>
+  <input type="text" [(ngModel)]="text">
+  Text: {{text() }}
+</div>
+
+
+<div>
+  <p>two-way-binding</p>
+  <input type="text" [value]="text2()"
+  (input)="setText2($event)">
+  Text2: {{text2() }}
+
+  
+</div>
+
+<section>
+  <h1>Couner Component</h1>
+  <counter/>
+</section>

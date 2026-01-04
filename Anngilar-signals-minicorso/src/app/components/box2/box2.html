@@ -1,0 +1,21 @@
+<div>
+    {{description |slice:0:20 | uppercase}}
+</div>
+
+<div>
+    {{world | capitalize}}
+</div>
+
+<div>
+    <h2>Students</h2>
+    @for(student of studentList(); track student.id){
+       <div> {{student.fullname}}:{{student.rate}}</div>
+    }
+</div>
+
+<div>
+    <button (click)="addStudent()">Add Student</button>
+</div>
+<div>
+    Best: {{bestStudent()?.fullname}}
+</div>

@@ -1,0 +1,19 @@
+<h2>HTTPClient</h2>
+ 
+<div>
+    <button (click)="loadPosts()">GET Posts</button>
+    <button (click)="addPosts()">Posts</button>
+
+    @if(loading()){
+        <div>Loading...</div>
+    }
+    <ul>
+        @for(post of posts(); track post.id){
+            <li>{{post.title}}</li>
+            <li>{{post.body}}</li>
+        }
+        @empty{
+            <div>NO posts</div>
+        }
+    </ul>
+</div>

@@ -1,0 +1,15 @@
+<!-- @if(meteo()){
+    <p>citta passata dal componente Wheater>{{city()}} : meteo passato da VisualizzaWheater>{{meteo()?.main?.temp}}</p>    
+} -->
+
+<!-- @if(meteo(); as meteo){
+    <p>citta passata dal componente Wheater>{{city()}} : meteo passato da VisualizzaWheater>{{meteo.main.temp}}</p>    
+} -->
+
+<!-- @if(temperature()){
+    <p>citta passata dal componente Wheater>{{city()}} : meteo passato da VisualizzaWheater>{{temperature()}}</p>    
+} -->
+
+@if(temperature()){
+    <p>citta passata dal componente Wheater>{{label()}} : meteo passato da VisualizzaWheater>{{temperature()}}</p>    
+}
